@@ -110,7 +110,7 @@ function resize() {
 }
 if ("IntersectionObserver" in window) {
   const heroObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && frameId) cancelAnimationFrame(frameId);
+    if (!entry.isIntersecting && frameId) { cancelAnimationFrame(frameId); frameId = 0; }
     else if (entry.isIntersecting && renderer && !frameId) animate();
   });
   heroObserver.observe(document.querySelector(".hero"));
